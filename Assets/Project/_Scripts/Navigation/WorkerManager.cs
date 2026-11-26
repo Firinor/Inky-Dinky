@@ -249,7 +249,7 @@ public class WorkerManager : MonoBehaviour
         SoundManager.Instance.PlayLose();
     }
 
-    public void ReviewGame()
+    public void ReviewGame()//Continue
     {
 #if IS_YANDEX
         YG2.RewardedAdvShow("Shuffle", ClearWorkplace);

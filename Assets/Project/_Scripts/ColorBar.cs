@@ -21,26 +21,48 @@ public class ColorBar : MonoBehaviour
         Button.onClick.AddListener(TryWork);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void TryWork()
     {
-        if (transform.GetSiblingIndex() != 0)
+        if (transform.GetSiblingIndex() > 1)
         {
             SoundManager.Instance.PlayBarError();      
             ErrorAnimation.Play();
         }
-        else
+        else if (transform.GetSiblingIndex() == 1)
         {
-            bool isAdded = WorkerManager.TryAddColorBar(this);
-            if (isAdded)
+            Transform firsChild = transform.parent.GetChild(0);
+            bool isFirstEmpty = firsChild.name.Contains("ZoomPlugin");
+            //Debug.Log("isFirstEmpty" + isFirstEmpty);
+            if (isFirstEmpty)
             {
-                SoundManager.Instance.PlayBarPick();   
-                Button.onClick.RemoveAllListeners();
+                DestroyImmediate(firsChild.gameObject);
+                TryAdd();
             }
             else
             {
-                SoundManager.Instance.PlayBarError();   
+                SoundManager.Instance.PlayBarError();      
                 ErrorAnimation.Play();
             }
+        }
+        else
+        {
+            TryAdd();
+        }
+    }
+
+    private void TryAdd()
+    {
+        bool isAdded = WorkerManager.TryAddColorBar(this);
+        if (isAdded)
+        {
+            SoundManager.Instance.PlayBarPick();   
+            Button.onClick.RemoveAllListeners();
+        }
+        else
+        {
+            SoundManager.Instance.PlayBarError();   
+            ErrorAnimation.Play();
         }
     }
 
