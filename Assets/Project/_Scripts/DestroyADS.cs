@@ -10,7 +10,7 @@ public class DestroyADS : MonoBehaviour
 #if IS_YANDEX
         YG2.RewardedAdvShow("OpenWorkerPlace", OnEndAdvShow);
 #else
-         OnEndAdvShow()
+        OnEndAdvShow();
 #endif
     }
 

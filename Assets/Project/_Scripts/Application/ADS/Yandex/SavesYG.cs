@@ -1,3 +1,4 @@
+#if IS_YANDEX
 using YG;
 
 namespace YG
@@ -48,3 +49,4 @@ public class YGSaveData : SaveData
         Save();
     }
 }
+#endif

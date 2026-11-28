@@ -5,6 +5,9 @@ using UnityEngine.UI;
 #if IS_YANDEX
 using YG;
 #endif
+#if IS_MIRRA
+using MirraGames.SDK;
+#endif
 
 public class WorkerPlace : MonoBehaviour
 {
@@ -39,8 +42,23 @@ public class WorkerPlace : MonoBehaviour
         
 #if IS_YANDEX
         YG2.RewardedAdvShow("OpenWorkerPlace", DoDestroy);
+#elif IS_MIRRA
+        if (MirraSDK.Ads.IsRewardedAvailable)
+        {
+            MirraSDK.Ads.InvokeRewarded(onClose: successfully =>
+            {
+                if (!successfully)
+                    return;
+                
+                DoDestroy();
+            });
+        }
+        else
+        {
+            Debug.LogError("MirraSDK.Ads.IsRewardedAvailable not avalable");
+        }
 #else
-         DoDestroy()
+        DoDestroy();
 #endif
     }
     

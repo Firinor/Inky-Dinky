@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 #if IS_YANDEX
@@ -18,7 +19,9 @@ public class BOOTSTRAP : MonoBehaviour
     {
         yield return LocalizationSettings.InitializationOperation;
 #if IS_YANDEX
-        yield return YG2.onGetSDKData;
+        yield return YG2.onGetSDKData; 
+#elif IS_MIRRA
+        MirraService.Instance.Initialize();
 #endif
         
         settings.Initialize(bootstrap: true);

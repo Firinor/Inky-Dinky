@@ -8,6 +8,9 @@ using UnityEngine.SceneManagement;
 #if IS_YANDEX
 using YG;
 #endif
+#if IS_MIRRA
+using MirraGames.SDK;
+#endif
 
 using Random = UnityEngine.Random;
 
@@ -253,6 +256,21 @@ public class WorkerManager : MonoBehaviour
     {
 #if IS_YANDEX
         YG2.RewardedAdvShow("Shuffle", ClearWorkplace);
+#elif IS_MIRRA
+        if (MirraSDK.Ads.IsRewardedAvailable)
+        {
+            MirraSDK.Ads.InvokeRewarded(onClose: successfully =>
+            {
+                if (!successfully)
+                    return;
+                
+                ClearWorkplace();
+            });
+        }
+        else
+        {
+            Debug.LogError("MirraSDK.Ads.IsRewardedAvailable not avalable");
+        }
 #else
         ClearWorkplace();
 #endif

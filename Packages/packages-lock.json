@@ -1,5 +1,28 @@
 {
   "dependencies": {
+    "com.mirrasdk.playgama.api": {
+      "version": "https://github.com/MirraSDK/SDK5-Playgama-API.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "edefa75ed07ee3faece454701a091a55e6fcf2fe"
+    },
+    "com.playgama.bridge": {
+      "version": "https://github.com/Playgama/bridge-unity.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a5489878eb1f2374f8bd08ca7456f92402ca40a3"
+    },
+    "com.romanlee17.mirrasdk5": {
+      "version": "https://github.com/MirraSDK/SDK5.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.addressables": "1.0.0"
+      },
+      "hash": "862b897a66b3432e7880fcdc6af74264d3ea5484"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.4",
       "depth": 0,

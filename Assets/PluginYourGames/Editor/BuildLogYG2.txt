@@ -1,3 +1,0 @@
-﻿Build path: E:/UNITY projects/FirGames/Inky-Dinky/Builds/MousesYG_v1.001
-Build number: 9
-PluginYG version: 2.0092
