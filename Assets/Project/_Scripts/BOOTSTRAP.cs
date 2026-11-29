@@ -14,16 +14,18 @@ public class BOOTSTRAP : MonoBehaviour
     private Settings settings;
     [SerializeField] 
     private AudioSource music;
-    
+
     IEnumerator Start()
     {
         yield return LocalizationSettings.InitializationOperation;
 #if IS_YANDEX
-        yield return YG2.onGetSDKData; 
+        yield return YG2.onGetSDKData;
 #elif IS_MIRRA
-        MirraService.Instance.Initialize();
+        MirraService.Instance.Initialize(MirraOnComplete);
+    }
+    private void MirraOnComplete()
+    {
 #endif
-        
         settings.Initialize(bootstrap: true);
         if(music != null)
             music.Play();

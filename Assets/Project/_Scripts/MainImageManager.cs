@@ -64,18 +64,21 @@ public class MainImageManager : MonoBehaviour
     private void SetLevelText(int level)
     {
         level++;//The level count starts not from 0, but from 1
-        string localizedText = LocalizationSettings.StringDatabase
+        LevelName.GetComponent<LocalizeStringEvent>().StringReference.SetReference("Levels", "Level" + level);
+        
+        /*string localizedText = LocalizationSettings.StringDatabase
             .GetLocalizedString("Levels", "Level"+level);
         LevelName.text = localizedText;
-        LevelName.GetComponent<LocalizeStringEvent>().StringReference.SetReference("Levels", "Level"+level);
+        LevelName.GetComponent<LocalizeStringEvent>().StringReference.SetReference("Levels", "Level"+level);*/
     }
     private void SetLoreText(int level)
     {
         level++;//The level count starts not from 0, but from 1
-        string localizedText2 = LocalizationSettings.StringDatabase
+        LevelLore.GetComponent<LocalizeStringEvent>().StringReference.SetReference("Levels", "Lore" + level);
+        /*string localizedText2 = LocalizationSettings.StringDatabase
             .GetLocalizedString("Levels", "Lore"+level);
         LevelLore.text = localizedText2;
-        LevelLore.GetComponent<LocalizeStringEvent>().StringReference.SetReference("Levels", "Lore"+level);
+        LevelLore.GetComponent<LocalizeStringEvent>().StringReference.SetReference("Levels", "Lore"+level);*/
     }
 
     private IEnumerator LoadBackground(int level)

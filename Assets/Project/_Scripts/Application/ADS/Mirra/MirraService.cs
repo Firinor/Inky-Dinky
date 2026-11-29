@@ -27,16 +27,20 @@ public class MirraService : MonoBehaviour
         DontDestroyOnLoad(this);
     }
 
-    public void Initialize()
+    public void Initialize(Action onComplete)
     {
 #if UNITY_WEBGL
         try
         {
+            //Debug.LogError("[ADMobService] MirraSDK providers try");
             MirraSDK.WaitForProviders(() =>
             {
                 timeLeft = Timer;
+                //Debug.LogError("[ADMobService] MirraSDK providers start");
                 MirraSDK.Analytics.GameIsReady();
                 Debug.Log("[ADMobService] MirraSDK providers ready");
+                //ShowAd(onComplete);//First open
+                onComplete?.Invoke();
             });
         }
         catch (Exception e)
@@ -77,7 +81,7 @@ public class MirraService : MonoBehaviour
         ShowAd();
     }
     
-    internal void ShowAd()
+    internal void ShowAd(Action onComplete = null)
     {
         MirraSDK.Ads.InvokeInterstitial(
             onOpen: () => Debug.Log("Межстраничная реклама открыта"),
@@ -85,6 +89,7 @@ public class MirraService : MonoBehaviour
             {
                 timeLeft = Timer;
                 Debug.Log("Межстраничная реклама закрыта");
+                onComplete?.Invoke();
             });
     }
     

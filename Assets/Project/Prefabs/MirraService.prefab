@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f110fb1916e424d4fb1ebb20ad4bd4a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MirraService
-  Timer: 150
+  Timer: 120
   timeLeft: 0

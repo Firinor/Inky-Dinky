@@ -23,7 +23,7 @@ namespace FirYandexService
             GameMonetize.Instance.SetButtons(buttons);
         }
 #elif IS_MIRRA
-        private void Awake()
+        private void Start()
         {
             if(MirraService.Instance == null)
                 return;
