@@ -353,7 +353,7 @@ MonoBehaviour:
   isWarningNumber: 2147483647
   UnlockCount: 0
   UnlockCounterForAnimations: 0
-  unlockCount: 0
+  unlockCountPrivate: 0
   IsLocked: 0
   LockImgage: {fileID: 0}
   LockObject: {fileID: 0}
@@ -2623,7 +2623,7 @@ MonoBehaviour:
   isWarningNumber: 2147483647
   UnlockCount: 0
   UnlockCounterForAnimations: 0
-  unlockCount: 0
+  unlockCountPrivate: 0
   IsLocked: 0
   LockImgage: {fileID: 0}
   LockObject: {fileID: 0}
@@ -3266,12 +3266,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColorJarsManager
   JarNumberMinMax: {x: 25, y: 36}
   Collumns:
-  - {fileID: 584724183}
   - {fileID: 87027707}
   - {fileID: 322786051}
   - {fileID: 881007724}
   - {fileID: 1431196555}
   - {fileID: 982404721}
+  - {fileID: 584724183}
   BarPrefab: {fileID: 8346038245560909845, guid: 33d1fe6b2578bd1489463b0a102fc3c1, type: 3}
   WorkerManager: {fileID: 748659019}
 --- !u!1001 &487501572
@@ -4773,6 +4773,7 @@ GameObject:
   - component: {fileID: 747976424}
   - component: {fileID: 747976423}
   - component: {fileID: 747976422}
+  - component: {fileID: 747976425}
   m_Layer: 5
   m_Name: LevelProgressText (TMP)
   m_TagString: Untagged
@@ -4896,9 +4897,49 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -7.05}
-  m_SizeDelta: {x: 200, y: 98.59}
+  m_AnchoredPosition: {x: 0, y: -1.69}
+  m_SizeDelta: {x: 200, y: 87.87}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &747976425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747976421}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:5b2ef4c242d5989479387ecc0cfa7fdf
+    m_TableEntryReference:
+      m_KeyId: 24283062837370880
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 747976422}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &748659017
 GameObject:
   m_ObjectHideFlags: 0
@@ -4960,6 +5001,7 @@ MonoBehaviour:
   zoomPlug: {fileID: 7755983703435534038, guid: 8825be9c8f35eac49b3942b6ba173870, type: 3}
   NoLockPlaces: {fileID: 769764949}
   deltaColor: 0.3
+  mousePlaceOffset: {x: 0, y: 15, z: 0}
   ColorBarCount: 0
   fastWorkersSpeed: 4
   slowWorkersSpeed: 2
@@ -5729,7 +5771,7 @@ MonoBehaviour:
   isWarningNumber: 2147483647
   UnlockCount: 411
   UnlockCounterForAnimations: 0
-  unlockCount: 0
+  unlockCountPrivate: 0
   IsLocked: 1
   LockImgage: {fileID: 2042681289}
   LockObject: {fileID: 1710046768}
@@ -9770,7 +9812,7 @@ MonoBehaviour:
   isWarningNumber: 2147483647
   UnlockCount: 411
   UnlockCounterForAnimations: 0
-  unlockCount: 0
+  unlockCountPrivate: 0
   IsLocked: 1
   LockImgage: {fileID: 196423707}
   LockObject: {fileID: 1598677741}
@@ -11179,7 +11221,7 @@ MonoBehaviour:
   isWarningNumber: 2147483647
   UnlockCount: 111
   UnlockCounterForAnimations: 0
-  unlockCount: 0
+  unlockCountPrivate: 0
   IsLocked: 1
   LockImgage: {fileID: 2099898796}
   LockObject: {fileID: 969003784}
@@ -12717,7 +12759,7 @@ MonoBehaviour:
   isWarningNumber: 2147483647
   UnlockCount: 411
   UnlockCounterForAnimations: 0
-  unlockCount: 0
+  unlockCountPrivate: 0
   IsLocked: 1
   LockImgage: {fileID: 607407370}
   LockObject: {fileID: 88532241}

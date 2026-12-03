@@ -34,7 +34,7 @@ public class CoreBOOTSTRAP : MonoBehaviour
         settings.Initialize();
         
         MainImageManager.Initialize(player);
-        ColorJarsManager.Initialize();
+        ColorJarsManager.Initialize(player);
         WorkerManager.Initialize(player);
         
 #if IS_YANDEX

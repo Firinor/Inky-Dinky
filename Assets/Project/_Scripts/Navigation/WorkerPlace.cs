@@ -17,7 +17,7 @@ public class WorkerPlace : MonoBehaviour
     public int UnlockCount;
     public int UnlockCounterForAnimations;
     [SerializeField]
-    private int unlockCount;
+    private int unlockCountPrivate;
     public bool IsLocked = false;
     public Image LockImgage;
     public GameObject LockObject;
@@ -49,8 +49,8 @@ public class WorkerPlace : MonoBehaviour
         if(LockImgage == null)
             return;
         
-        unlockCount += count;
-        LockImgage.fillAmount = unlockCount / (UnlockCount*3f);//3f - is a FlyLootManager.instance.AnimateGoods(targer.Renderer, 3);
+        unlockCountPrivate += count;
+        LockImgage.fillAmount = unlockCountPrivate / (UnlockCount*3f);//3f - is a FlyLootManager.instance.AnimateGoods(targer.Renderer, 3);
         if(LockImgage.fillAmount < 1)
             return;
 

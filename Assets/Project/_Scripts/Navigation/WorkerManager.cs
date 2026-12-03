@@ -3,6 +3,7 @@ using System.Linq;
 using FirAnimations;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 using UnityEngine.SceneManagement;
 
 #if IS_YANDEX
@@ -24,7 +25,8 @@ public class WorkerManager : MonoBehaviour
     public Transform zoomPlug;
     public Transform NoLockPlaces;
     public float deltaColor = 0.1f;
-
+    public Vector3 mousePlaceOffset;
+    
     public int ColorBarCount;
     public float fastWorkersSpeed = 5;
     public float slowWorkersSpeed = 2;
@@ -60,9 +62,16 @@ public class WorkerManager : MonoBehaviour
                 .Select(x => MainImage.Places[x, 0])
                 .OrderBy(place => (place.transform.position - workerPlace.transform.position).sqrMagnitude)
                 .ToDictionary(
-                    place => place, 
+                    place => place,
                     place => Vector2.Distance(place.transform.position, point1) / MainImage.deltaX
-                    );
+                );
+
+            if (player.Level == 0)
+            {
+                workerPlace.transform.ClearAll();
+                workerPlace.UnlockCount = 0;
+                workerPlace.IsLocked = false;
+            }
         }
     }
 
@@ -89,7 +98,7 @@ public class WorkerManager : MonoBehaviour
             rectTransform.anchorMax = new Vector2(.5f, .5f);
             rectTransform.localPosition = Vector3.zero;
             bar.transform.SetParent(workerPlace.transform);
-            bar.PositionAnimation.EndPosition = -rectTransform.anchoredPosition3D;
+            bar.PositionAnimation.EndPosition = -rectTransform.anchoredPosition3D + mousePlaceOffset;
             rectTransform.SetParent(ColorBarsFlyParent);
             //bar.transform.localPosition = Vector3.zero;
             bar.InAnimation = true;
@@ -181,7 +190,12 @@ public class WorkerManager : MonoBehaviour
             {
                 workerCount--;
                 MainImage.PixelCount--;
-                progressText.text = (int)(MainImage.PixelCount / progressCount * 100) + "%";
+                float progress = MainImage.PixelCount / progressCount * 100;
+                if (progress > 0)
+                    progressText.text = (int)progress + "%";
+                else
+                    progressText.GetComponent<LocalizeStringEvent>().enabled = true;
+                
                 targer.Eat();
                 CheckWin();
             };

@@ -8,13 +8,14 @@ public class ColorJarsManager : MonoBehaviour
     public RectTransform[] Collumns;
     public ColorBar BarPrefab;
     public WorkerManager WorkerManager;
-    
-    public void Initialize()
+
+    public void Initialize(SaveData player)
     {
-        GenerateColorSequence();
+        int collums = player.Level == 0 ? 4 : 6;
+        GenerateColorSequence(collums);
     }
 
-    private void GenerateColorSequence()
+    private void GenerateColorSequence(int collumsCount)
     {
         foreach (var collumn in Collumns)
         {
@@ -103,13 +104,13 @@ public class ColorJarsManager : MonoBehaviour
         {
             colorBar.transform.SetParent(Collumns[columnIndex]);
             columnIndex++;
-            columnIndex %= Collumns.Length;
+            columnIndex %= collumsCount;
         }
         foreach (var colorBar in colorBars)
         {
             colorBar.transform.SetParent(Collumns[columnIndex]);
             columnIndex++;
-            columnIndex %= Collumns.Length;
+            columnIndex %= collumsCount;
         }
         ColorBar.WorkerManager = WorkerManager;
         WorkerManager.ColorBarCount = startColorBars.Count + colorBars.Count;
