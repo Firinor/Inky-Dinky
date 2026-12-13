@@ -6,8 +6,24 @@
   <component name="ChangeListManager">
     <list default="true" id="24774433-16e9-4d29-b31f-2708057bbcb6" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Inky-Dinky/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Inky-Dinky/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PluginYourGames/Editor/SavesEditorYG2.json" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PluginYourGames/Editor/SavesEditorYG2.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Plugins/IngameDebugConsole/IngameDebugConsole.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Plugins/IngameDebugConsole/IngameDebugConsole.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/MusicOff.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/MusicOff.png.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/SettingsMusicOn.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/SettingsMusicOn.png.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/SettingsSoundsOn.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/SettingsSoundsOn.png.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/SoundOff.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Art/Settings/SoundOff.png.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Font/Coiny-ExtraBold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Font/Coiny-ExtraBold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Font/PlaypenSans-ExtraBold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Font/PlaypenSans-ExtraBold SDF.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Font/TarnationSans-Regular SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Font/TarnationSans-Regular SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Prefabs/Settings.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Prefabs/Settings.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/BOOTSTRAP.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/BOOTSTRAP.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/GameScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/GameScene.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -158,6 +174,8 @@
       <workItem from="1795699421533" duration="6248000" />
       <workItem from="1795982125919" duration="1859000" />
       <workItem from="1796256426292" duration="257000" />
+      <workItem from="1796303106414" duration="6037000" />
+      <workItem from="1797179893849" duration="2481000" />
     </task>
     <servers />
   </component>
