@@ -29,7 +29,8 @@ public class Settings : MonoBehaviour
     public void Initialize(bool bootstrap = false)
     {
         data = SaveLoadSystem<SettingsData>.Load("Settings", new ());
-
+        //Debug.Log("data.isPlayerLanguage " + data.isPlayerLanguage);
+        
         if (bootstrap)
         {
             SetMixerValues();
@@ -137,6 +138,7 @@ public class Settings : MonoBehaviour
 
             data.Language = "ru-RU";
             data.isPlayerLanguage = true;
+            //Debug.Log("RuSettigs isPlayerLanguage true");
             SaveLoadSystem<SettingsData>.Save("Settings", data);
         });
         
@@ -149,6 +151,7 @@ public class Settings : MonoBehaviour
             
             data.Language = "en";
             data.isPlayerLanguage = true;
+            //Debug.Log("EnSettigs isPlayerLanguage true");
             SaveLoadSystem<SettingsData>.Save("Settings", data);
         });
     }
@@ -161,15 +164,13 @@ public class Settings : MonoBehaviour
         {
             if (data.Language == "ru-RU")
             {
-                ruLanguageToggle.GetComponent<ButtonClick>().enabled = false;
-                ruLanguageToggle.isOn = true;
-                ruLanguageToggle.GetComponent<ButtonClick>().enabled = true;
+                Locale locale = LocalizationSettings.AvailableLocales.GetLocale("ru-RU");
+                LocalizationSettings.SelectedLocale = locale;
             }
             else
             {
-                enLanguageToggle.GetComponent<ButtonClick>().enabled = false;
-                enLanguageToggle.isOn = true;
-                enLanguageToggle.GetComponent<ButtonClick>().enabled = true;
+                Locale locale = LocalizationSettings.AvailableLocales.GetLocale("en");
+                LocalizationSettings.SelectedLocale = locale;
             }
         }
         else
@@ -177,15 +178,13 @@ public class Settings : MonoBehaviour
 #if IS_YANDEX
             if(string.Equals(YG2.lang, "ru"))
             {
-                ruLanguageToggle.GetComponent<ButtonClick>().enabled = false;
-                ruLanguageToggle.isOn = true;
-                ruLanguageToggle.GetComponent<ButtonClick>().enabled = true;
+                Locale locale = LocalizationSettings.AvailableLocales.GetLocale("ru-RU");
+                LocalizationSettings.SelectedLocale = locale;
             }
             else
             {
-                enLanguageToggle.GetComponent<ButtonClick>().enabled = false;
-                enLanguageToggle.isOn = true;
-                enLanguageToggle.GetComponent<ButtonClick>().enabled = true;
+                Locale locale = LocalizationSettings.AvailableLocales.GetLocale("en");
+                LocalizationSettings.SelectedLocale = locale;
             }
 #endif
         }
